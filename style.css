@@ -159,3 +159,11 @@ h1,.line{font:italic 500 clamp(1.4rem,4vw,2.1rem)/1.35 'Cormorant Garamond',seri
   #player{bottom:4.2rem;max-height:calc(100% - 5rem);overflow:auto}
   .big{width:120px;height:140px}
 }
+
+/* ===== YouTube mini player: the page makes room so nothing is covered ===== */
+#player{width:218px;padding:8px;text-align:center}
+#player iframe{width:200px;height:200px}
+.deck{display:none}
+.scene,#modal{transition:opacity 1.2s,transform 1.2s,visibility 1.2s,right .4s,bottom .4s}
+body.panel .scene,body.panel #modal{right:235px}
+@media(max-width:700px){body.panel .scene,body.panel #modal{right:0;bottom:250px}}

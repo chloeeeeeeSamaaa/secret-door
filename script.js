@@ -118,39 +118,30 @@ function intro() {
     type($('#intro'), "But perhaps, Sai, this one was meant for you.", () => show('#open')), 1400)), 1200);
 }
 
-// Music: animation follows the real playback state
-let playing = false, speed = 0, angle = 0, tries = 0, controller, wantPlay = false, looping = false;
-// browsers only allow sound after a tap, so this runs from the first button
-function startMusic() {
-  wantPlay = true;
-  if (controller && !playing) controller.play();
-  setTimeout(() => { if (!playing) $('#player').classList.add('on'); }, 3000); // blocked: show the player
+// Music: official YouTube player. It stays visible while playing, as YouTube requires.
+let playing = false, speed = 0, angle = 0, player, ready = false, wantPlay = false;
+function setPanel(open) {
+  $('#player').classList.toggle('on', open);
+  document.body.classList.toggle('panel', open);
+  wantPlay = open;
+  if (ready) open ? player.playVideo() : player.pauseVideo();
 }
-$('#mbtn').onclick = () => $('#player').classList.toggle('on');
-window.onSpotifyIframeApiReady = API => {
-  if ($('#spotify iframe')) return;
-  API.createController($('#spotify'), { uri: 'spotify:track:4dtP86vkhzwNXCFpCtizce', height: 80, width: '100%' }, c => {
-    controller = c;
-    c.addListener('ready', () => { if (wantPlay) c.play(); });
-    c.addListener('playback_update', e => {
-      playing = !e.data.isPaused && !e.data.isBuffering;
-      // jump to the chorus, retrying if Spotify ignores the first seek; short previews are left alone
-      const d = e.data;
-      if (playing && d.duration > 60000 && tries < 4) {
-        if (d.position < (TEXT.chorusAt - 2) * 1000) { tries++; c.seek(TEXT.chorusAt); }
-        else tries = 4;
+const startMusic = () => setPanel(true); // called from her first tap
+$('#mbtn').onclick = () => setPanel(!$('#player').classList.contains('on'));
+window.onYouTubeIframeAPIReady = () => {
+  player = new YT.Player('yt', {
+    videoId: 'f9HF0DJ1cu8', width: 200, height: 200,
+    playerVars: { start: TEXT.chorusAt, playsinline: 1, rel: 0 },
+    events: {
+      onReady: () => { ready = true; if (wantPlay) player.playVideo(); },
+      onStateChange: e => {
+        playing = e.data === YT.PlayerState.PLAYING;
+        document.body.classList.toggle('playing', playing);
+        if (e.data === YT.PlayerState.ENDED) { player.seekTo(TEXT.chorusAt, true); player.playVideo(); }
       }
-      document.body.classList.toggle('playing', playing);
-      // loop: when the track (or preview) ends, start it again
-      const ended = d.duration > 0 && d.position >= d.duration - 800;
-      if (ended && !looping) { looping = true; tries = 0; setTimeout(() => c.restart(), 900); }
-      if (!ended) looping = false;
-    });
+    }
   });
 };
-setTimeout(() => { // plain embed if the API never loads
-  if (!$('#player iframe')) $('#spotify').innerHTML = '<iframe title="Secret Door on Spotify" allow="encrypted-media" src="https://open.spotify.com/embed/track/4dtP86vkhzwNXCFpCtizce"></iframe>';
-}, 7000);
 
 // Dust, falling petals, cursor trail, parallax, vinyl
 const cv = $('#fx'), c = cv.getContext('2d');
@@ -166,7 +157,7 @@ addEventListener('pointermove', e => {
 });
 function frame(t) {
   speed += ((playing ? 1.8 : 0) - speed) * .02;
-  $('#vinyl').style.transform = `rotate(${angle = (angle + speed) % 360}deg)`;
+  $('#mbtn').style.transform = `rotate(${angle = (angle + speed) % 360}deg)`;
   c.clearRect(0, 0, cv.width, cv.height);
   for (const p of dust) {
     p.y += p.petal ? p.v * 2 : -p.v; p.y = (p.y + 1) % 1;
