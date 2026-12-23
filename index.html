@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>The Secret Door, for Sai</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,700;1,500&family=EB+Garamond:ital@0;1&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="loader">A moment, the candles are being lit…</div>
+<canvas id="fx"></canvas><div id="grain"></div>
+
+<main>
+<section id="s0" class="scene on">
+  <div id="env" class="env"><i class="paper"></i><i class="pocket"></i><i class="flap"></i><i class="seal">✦</i></div>
+  <h1 id="intro" aria-live="polite"></h1>
+  <button class="btn" id="open">Open the letter</button>
+</section>
+
+<section id="s1" class="scene">
+  <button id="rose" class="bare" aria-label="Bloom the rose"></button>
+  <p class="line" id="roseMsg">Touch the rose.</p>
+  <button class="btn hide" id="toDoor">There's something behind this…</button>
+</section>
+
+<section id="s2" class="scene">
+  <div class="frame"><div class="glow"></div>
+    <button id="door" aria-label="Open the door"><i></i><i></i><i></i><i></i><b></b></button>
+  </div>
+  <p class="line" id="doorMsg">Try the door.</p>
+  <button class="btn hide" id="enter">Enter the secret room</button>
+</section>
+
+<section id="s3" class="scene">
+  <div class="room">
+    <div class="window"><i></i><i></i></div>
+    <div class="candle c1"></div><div class="candle c2"></div>
+    <div class="desk"></div>
+    <div class="vase"><span></span><span></span><span></span></div>
+    <button class="obj book" data-k="book" aria-label="Vintage book"></button>
+    <button class="obj photo" data-k="photo" aria-label="Old photograph"></button>
+    <button class="obj note" data-k="note" aria-label="Little envelope"></button>
+    <button class="obj petal" data-k="petal" aria-label="Floating petal"></button>
+    <button class="obj clock" data-k="clock" aria-label="Antique clock"><i class="h"></i><i class="m"></i></button>
+    <button class="obj letter" data-k="letter" aria-label="Parchment letter">For Sai</button>
+  </div>
+  <p id="count"></p>
+  <div id="last" class="hide"><p>Before you leave, there's one last thing…</p><button class="btn gold" id="final">✦</button></div>
+</section>
+
+<section id="s4" class="scene">
+  <div id="lastRose"></div>
+  <p class="line" id="finalMsg"></p>
+  <p class="line" id="thanks"></p>
+  <button class="btn hide" id="restart">Begin again</button>
+</section>
+</main>
+
+<div id="modal" role="dialog" aria-modal="true"><div class="sheet"><div id="body"></div><button class="btn" id="close">Continue exploring</button></div></div>
+
+<nav id="dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></nav>
+
+<button id="mbtn" aria-label="Music">♫</button>
+<aside id="player">
+  <div class="deck"><div id="vinyl"></div><div><strong>Secret Door</strong><br>Arctic Monkeys<div id="eq"><i></i><i></i><i></i><i></i><i></i></div></div></div>
+  <div id="spotify"></div>
+  <a href="https://open.spotify.com/track/4dtP86vkhzwNXCFpCtizce" target="_blank" rel="noopener">Open in Spotify</a>
+</aside>
+
+<script src="script.js"></script>
+<script src="https://open.spotify.com/embed/iframe-api/v1" async></script>
+</body>
+</html>
