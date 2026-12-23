@@ -119,7 +119,7 @@ function intro() {
 }
 
 // Music: animation follows the real playback state
-let playing = false, speed = 0, angle = 0, tries = 0, controller, wantPlay = false;
+let playing = false, speed = 0, angle = 0, tries = 0, controller, wantPlay = false, looping = false;
 // browsers only allow sound after a tap, so this runs from the first button
 function startMusic() {
   wantPlay = true;
@@ -141,6 +141,10 @@ window.onSpotifyIframeApiReady = API => {
         else tries = 4;
       }
       document.body.classList.toggle('playing', playing);
+      // loop: when the track (or preview) ends, start it again
+      const ended = d.duration > 0 && d.position >= d.duration - 800;
+      if (ended && !looping) { looping = true; tries = 0; setTimeout(() => c.restart(), 900); }
+      if (!ended) looping = false;
     });
   });
 };
